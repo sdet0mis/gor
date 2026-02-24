@@ -38,10 +38,10 @@ func init() {
 func main() {
 	apiKey := os.Getenv("OPENROUTER_API_KEY")
 	reader := bufio.NewReader(os.Stdin)
-	fmt.Print("Введите ваш запрос: ")
+	fmt.Print("Enter your request: ")
 	userInput, err := reader.ReadString('\n')
 	if err != nil {
-		fmt.Printf("Ошибка чтения ввода: %v\n", err)
+		fmt.Printf("Error reading input: %v\n", err)
 		os.Exit(1)
 	}
 
@@ -57,13 +57,13 @@ func main() {
 
 	jsonData, err := json.Marshal(requestBody)
 	if err != nil {
-		fmt.Printf("Ошибка создания JSON: %v\n", err)
+		fmt.Printf("Error creating JSON: %v\n", err)
 		os.Exit(1)
 	}
 
 	req, err := http.NewRequest("POST", "https://openrouter.ai/api/v1/chat/completions", bytes.NewBuffer(jsonData))
 	if err != nil {
-		fmt.Printf("Ошибка создания запроса: %v\n", err)
+		fmt.Printf("Error creating request: %v\n", err)
 		os.Exit(1)
 	}
 
@@ -73,22 +73,22 @@ func main() {
 	client := &http.Client{}
 	resp, err := client.Do(req)
 	if err != nil {
-		fmt.Printf("Ошибка выполнения запроса: %v\n", err)
+		fmt.Printf("Error executing request: %v\n", err)
 		os.Exit(1)
 	}
 	defer resp.Body.Close()
 
 	body, err := io.ReadAll(resp.Body)
 	if err != nil {
-		fmt.Printf("Ошибка чтения ответа: %v\n", err)
+		fmt.Printf("Error reading response: %v\n", err)
 		os.Exit(1)
 	}
 
 	var response ResponseBody
 	err = json.Unmarshal(body, &response)
 	if err != nil {
-		fmt.Printf("Ошибка парсинга JSON ответа: %v\n", err)
-		fmt.Printf("Полный ответ: %s\n", string(body))
+		fmt.Printf("Error parsing JSON response: %v\n", err)
+		fmt.Printf("Text: %s\n", string(body))
 		os.Exit(1)
 	}
 
