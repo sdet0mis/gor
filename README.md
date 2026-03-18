@@ -26,7 +26,7 @@ CLI utility for interacting with AI models through the OpenRouter API. Chat with
 ### 1. Clone Repository
 
 ```bash
-git clone https://github.com/murashovilya/gor.git
+git clone https://github.com/qam1s/gor.git
 cd gor
 ```
 
