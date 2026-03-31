@@ -32,6 +32,8 @@ type ResponseBody struct {
 
 func init() {
 	if err := godotenv.Load(); err != nil {
+		fmt.Printf("Error loading .env file: %v\n", err)
+		os.Exit(1)
 	}
 }
 
